@@ -29,19 +29,11 @@ We are a software development company based in Košice, Slovakia, focused on bui
 - **No-Code Workflows** — Automated actions based on telemetry events or thresholds
 - **Enterprise RBAC** — Granular role-based access control with resource ownership
 
-### Quick Start
-
-```bash
-# Pull and run with Docker
-docker-compose up -d
-# Open http://localhost:8080
-```
-
 Available as **Docker images**, **standalone binaries** (Linux, macOS, Windows), and **SaaS** at [adatrack.io](https://adatrack.io).
 
 ### Get in Touch
 
 - **Website:** [adatrack.io](https://adatrack.io)
-- **Documentation:** [adatrack-io.gitbook.io](https://adatrack-io.gitbook.io)
-- **Discord:** [Join our community](https://discord.gg/adatrack)
+- **Documentation:** [adatrack.gitbook.io](https://adatrack.gitbook.io)
+- **Discord:** [Join our community](https://discord.gg/sdZjavNUtS)
 - **Email:** adatrack@adatrack.io
