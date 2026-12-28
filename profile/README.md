@@ -28,7 +28,7 @@ services:
       DB_PASSWORD: change-me
       DB_NAME: adatrack
       DB_SSLMODE: disable
-      JWT_SECRET: change-me-to-a-random-string-of-32-chars-or-more
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
     depends_on:
       db: { condition: service_healthy }
   db:
@@ -43,12 +43,15 @@ volumes: { pgdata: {} }
 ```
 
 ```bash
+echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env   # once; keep this file
 docker compose up -d
 docker compose exec adatrack ./adatrack-ctl user create \
   --email you@example.com --username siteadmin --role ADMIN
 ```
 
 Open `http://localhost:8080` and sign in. The schema is created on first start.
+
+> **Upgrading from v1.12 or earlier?** The server no longer starts with an example or short `JWT_SECRET`. Follow the [upgrade steps](https://adatrack.gitbook.io/docs/changelog) before you pull the new image.
 
 The **Community tier is free and needs no license key**: 5 devices, 3 profiles, 5 geofences and 30-day retention, with the full core platform. Bundled plugins (MQTT, Codec8, Queclink, Chat Bot, AI Assistant, Floorplans) need a Standard or Enterprise license. Full walkthrough in the [self-hosted guide](https://adatrack.gitbook.io).
 
